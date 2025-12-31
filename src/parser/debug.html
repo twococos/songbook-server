@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prova parseLineWithChords</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      textarea {
+        width: 100%;
+        height: 80px;
+        margin-bottom: 10px;
+        font-size: 14pt;
+      }
+      button {
+        font-size: 14pt;
+        padding: 6px 12px;
+      }
+      #output {
+        margin-top: 20px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        min-height: 50px;
+        font-size: 14pt;
+        line-height: 1.5;
+      }
+      .word {
+        position: relative;
+        display: inline-block;
+        padding-top: 1em;
+        white-space: nowrap;
+      }
+      .chord {
+        position: absolute;
+        top: 0;
+        left: 0;
+        font-size: 0.8em;
+        color: blue;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Prova parseLineWithChords</h2>
+
+    <textarea
+      id="input"
+      placeholder="Escriu aquí el text amb acords, per exemple: Exe[\Bb]mple"
+    ></textarea>
+    <br />
+    <button id="run">Processa text</button>
+
+    <div id="output"></div>
+
+    <script>
+      function parseLineWithChords(line) {
+        const chordRegex = /\[\\?(.*?)\]/g
+        let result = ""
+        let lastIndex = 0
+        let match
+
+        while ((match = chordRegex.exec(line)) !== null) {
+          const chord = match[1]
+          const start = match.index
+
+          console.log(match)
+
+          // text abans de l'acord
+          result += line.slice(lastIndex, start)
+
+          // lletra següent a l'acord
+          const nextCharIndex = chordRegex.lastIndex
+          const nextChar = line[nextCharIndex] || ""
+
+          // wrap en span
+          result += `<span class="word"><span class="chord">${chord}</span>${nextChar}</span>`
+
+          lastIndex = nextCharIndex + 1 // avançar després de la lletra
+        }
+
+        // afegim text restant
+        result += line.slice(lastIndex)
+
+        return result
+      }
+
+      const inputEl = document.getElementById("input")
+      const outputEl = document.getElementById("output")
+      const runBtn = document.getElementById("run")
+
+      runBtn.addEventListener("click", () => {
+        const text = inputEl.value
+        const html = parseLineWithChords(text)
+        outputEl.innerHTML = html
+      })
+    </script>
+  </body>
+</html>

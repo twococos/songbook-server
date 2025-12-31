@@ -1,0 +1,127 @@
+@page {
+  margin: 30mm 15mm 25mm 15mm;
+
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+  }
+}
+
+body {
+  font-family: Arial;
+  font-size: 9pt;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+/* Estructura cançó:
+
+song
+|-- song-header
+|    |-- h2:               Titol de la cançó
+|    |-- song-artist:      Artista
+|
+|-- section 1
+|    |-- h3:               Títol de secció
+|    |-- line 1:           Linia d'acords
+|    |    |-- word/space 1 Lletra o espai que té l'acord
+|    |    |    |-- chord   Acord
+|    |    |
+|    |    |-- word/space 2
+|    |    |    |-- ...
+|    |    |
+|    |    |-- ...
+|    |
+|    |-- line 2
+|    |    |-- ...
+|    |
+|    |-- ...
+|
+|-- section 2
+|    |-- ...
+|
+|-- ...
+*/
+
+.song {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  column-count: 2;
+  column-gap: 10mm;
+  column-fill: auto;
+}
+
+.song-header {
+  text-align: left;
+  margin: 0;
+  border-bottom: 1px solid #000;
+}
+
+.song-header h2 {
+  font-size: 16pt;
+  margin: 0;
+}
+
+.song-artist {
+  font-style: italic;
+  font-size: 11pt;
+  color: #1eb8ff;
+  margin: 0;
+  margin-bottom: 1mm;
+}
+
+.page-footer {
+  position: fixed;
+  bottom: 10mm;
+  left: 15mm;
+  right: 15mm;
+  font-size: 9pt;
+  display: flex;
+  justify-content: space-between;
+  color: #666;
+}
+
+.section {
+  break-inside: avoid;
+  margin: 0mm;
+}
+
+.section h3 {
+  font-size: 11pt;
+  margin-top: 10pt;
+  margin-bottom: 6pt;
+}
+
+.line {
+  position: relative;
+  line-height: 2.2;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  font-size: 9pt;
+  height: 13pt;
+  padding-top: 0;
+}
+
+.space {
+  position: relative;
+  display: inline-block;
+  margin-left: 8mm;
+  height: 13pt;
+  padding-top: 0;
+}
+
+.chord {
+  position: absolute;
+  top: -11pt;
+  left: 0;
+  font-size: 10pt;
+  color: #1eb8ff;
+  font-weight: bold;
+  white-space: nowrap;
+}

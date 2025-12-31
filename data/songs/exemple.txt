@@ -1,0 +1,8 @@
+TITOL: Canço 1
+ARTISTA: Artista 1
+
+VERS 1
+Exe[\Bb]mple de lle[\F]tra amb a[\Eb]cords
+
+TORNADA
+Tor[\Gm]na[\Eb]da prin[\F]ci[\Bb]pal
